@@ -1,6 +1,6 @@
 const profileData = {
-    name: "Ambarukmo",
-    bio: "Ambarukmo is a historic",
+    name: "Pandhu Arya",
+    bio: "pan is a dev",
     image: "./profile.png"
 };
 
