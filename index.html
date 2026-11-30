@@ -21,34 +21,41 @@
   </head>
   <body>
     <main class="container">
+      <!-- Header Action (Theme Toggle & Share) -->
+      <div class="top-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Ganti Tema"
+          title="Ganti Tema"
+        >
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button
+          id="share-btn"
+          class="icon-btn"
+          aria-label="Bagikan Halaman"
+          title="Salin Link"
+        >
+          <i class="fa-solid fa-share-nodes"></i>
+        </button>
+      </div>
 
-        <!-- Tombol Aksi Atas -->
-         <div class="top-actions">
-            <button 
-                id="theme-toggle" 
-                class="icon-btn"
-                title="Ganti Tema"
-            >
-             <i class="fa-solid fa-moon"></i>
-            </button>
-            <button 
-                id="share-btn" 
-                class="icon-btn"
-                title="Salin Link"
-            >
-             <i class="fa-solid fa-share-nodes"></i>
-            </button>
-         </div>
+      <!-- Profile Section (Akan diisi otomatis oleh JS) -->
+      <header class="profile" id="profile-container"></header>
 
-         <header class="profile" id="profile-container"></header>
-         <section class="links" id="links-container"></section>
+      <!-- Links Section (Akan diisi otomatis oleh JS) -->
+      <section class="links" id="links-container"></section>
 
-         <footer class="footer">
-            <p>Dibuat Oleh Mas Amba &copy; <span id="year"></span></p>
-         </footer>
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Dibuat pada Miniclass Web Dev &copy; <span id="year"></span></p>
+      </footer>
     </main>
 
-    <div class="toast" id="toast">Link berhasil di copy!</div>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Link berhasil disalin!</div>
+
     <script src="script.js"></script>
   </body>
 </html>

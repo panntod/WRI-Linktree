@@ -1,86 +1,113 @@
 const profileData = {
-    name: "Pandhu Arya",
-    bio: "pan is a dev",
-    image: "./profile.png"
+  name: "Pandhu Arya",
+  bio: "Frontend Developer & Web Mentor 🚀<br>Berbagi tips ngoding setiap hari.",
+  avatar: "https://api.dicebear.com/9.x/avataaars/svg?seed=Felix",
 };
 
 const linksData = [
-    {
-        title: "Github",
-        url: "https://github.com/panntod",
-        icon: "fa-brands fa-github"
-    },
-    {
-        title: "LinkedIn",
-        url: "https://linkedin.com/in/pandhu-arya",
-        icon: "fa-brands fa-linkedin"
-    },
-        {
-        title: "Contact Me",
-        url: "mailto:ambarukmo.sigma@gmail.com",
-        icon: "fa-solid fa-envelope"
-    },
+  {
+    title: "GitHub Portfolio",
+    url: "https://github.com",
+    icon: "fa-brands fa-github",
+    highlight: false,
+  },
+  {
+    title: "LinkedIn Profile",
+    url: "https://linkedin.com",
+    icon: "fa-brands fa-linkedin",
+    highlight: false,
+  },
+  {
+    title: "Instagram",
+    url: "https://instagram.com",
+    icon: "fa-brands fa-instagram",
+    highlight: false,
+  },
+  {
+    title: "YouTube Channel",
+    url: "https://youtube.com",
+    icon: "fa-brands fa-youtube",
+    highlight: false,
+  },
+  {
+    title: "Kolaborasi / Kontak Email",
+    url: "mailto:email@contoh.com",
+    icon: "fa-solid fa-envelope",
+    highlight: true, // Tombol dengan warna aksen
+  },
 ];
 
-const profileContainer = document.getElementById("profile-container");
-const linksContainer = document.getElementById("links-container");
+// ==========================================
+// 2. RENDER DATA KE HTML (DOM Manipulation)
+// ==========================================
 
-document.title = `Linktree - ${profileData.name}`;
+// Render Profil
+const profileContainer = document.getElementById("profile-container");
+document.title = `LinkTree - ${profileData.name}`; // Update judul tab browser otomatis
 
 profileContainer.innerHTML = `
-    <img
-        src="${profileData.image}" 
-        class="avatar" 
-        widht="100"
-        height="100"
-        alt="foto - ${profileData.name}">
-    </img>
-    <h1 class="name">${profileData.name}</h1>
-    <p class="bio">${profileData.bio}</p>
+  <img src="${profileData.avatar}" alt="Foto Profil ${profileData.name}" class="avatar">
+  <h1 class="name">${profileData.name}</h1>
+  <p class="bio">${profileData.bio}</p>
 `;
 
-linksData.forEach(link => {
-    const anchor = document.createElement("a");
-    anchor.href = link.url;
-    anchor.classname = link?.highlight ? 'link-card highlight' : 'link-card';
+// Render Daftar Link
+const linksContainer = document.getElementById("links-container");
 
-    if (!link.url.startsWith("mailto:")) {
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-    }
+linksData.forEach((link) => {
+  // Buat elemen <a> baru
+  const anchor = document.createElement("a");
+  anchor.href = link.url;
+  anchor.className = link.highlight ? "link-card highlight" : "link-card";
 
-    anchor.innerHTML = `
-        <i class="${link.icon}"></i>
-        <span>${link.title}</span>
-    `;
+  // Buka di tab baru kecuali untuk link email (mailto:)
+  if (!link.url.startsWith("mailto:")) {
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+  }
 
-    linksContainer.appendChild(anchor); 
+  // Isi icon dan teks ke dalam <a>
+  anchor.innerHTML = `
+    <i class="${link.icon}"></i>
+    <span>${link.title}</span>
+  `;
+
+  // Masukkan ke dalam section .links
+  linksContainer.appendChild(anchor);
 });
 
+// ==========================================
+// 3. FITUR INTERAKTIF (Tahun, Tema, Share)
+// ==========================================
+
+// Set tahun otomatis di footer
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const themeToggleButton = document.getElementById("theme-toggle");
-const themeIcon = themeToggleButton.querySelector("i");
+// Dark / Light Mode
+const themeToggleBtn = document.getElementById("theme-toggle");
+const themeIcon = themeToggleBtn.querySelector("i");
 const body = document.body;
 
-if (localStorage.getItem("theme") === "dark") { 
-    body.classList.add("dark-mode");
-    themeIcon.classList.replace("fa-moon", "fa-sun")
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "dark") {
+  body.classList.add("dark-mode");
+  themeIcon.classList.replace("fa-moon", "fa-sun");
 }
 
-themeToggleButton.addEventListener("click", () => {
-    body.classList.toggle("dark-mode");
-    const isDarkTheme = body.classList.contains("dark-mode");
+themeToggleBtn.addEventListener("click", () => {
+  body.classList.toggle("dark-mode");
+  const isDark = body.classList.contains("dark-mode");
 
-    if(isDarkTheme) {
-        themeIcon.classList.replace("fa-moon", "fa-sun");
-        localStorage.setItem("theme", "dark");
-    } else {
-        themeIcon.classList.replace("fa-sun", "fa-moon");
-        localStorage.setItem("theme", "light");
-    }
-})
+  if (isDark) {
+    themeIcon.classList.replace("fa-moon", "fa-sun");
+    localStorage.setItem("theme", "dark");
+  } else {
+    themeIcon.classList.replace("fa-sun", "fa-moon");
+    localStorage.setItem("theme", "light");
+  }
+});
 
+// Copy Link & Toast Notification
 const shareBtn = document.getElementById("share-btn");
 const toast = document.getElementById("toast");
 
